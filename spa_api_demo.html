@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SPA API Demo</title>
+</head>
+<body>
+    <h2>Bitcoin price in USD</h2>
+    <button onclick="fetchPrice()">Get Price</button>
+    <div id="price">Click the button</div>
+
+    <script>
+        function fetchPrice() {
+            fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("price").innerText =
+                        "Bitcoin Price: $" + data.bitcoin.usd;
+                })
+                .catch(err => {
+                    document.getElementById("price").innerText = "Error";
+                    console.error(err);
+                });
+        }
+    </script>
+</body>
+</html>
